@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-nero
+  namespace: "2023404051"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-nero
+  template:
+    metadata:
+      labels:
+        app: web-nero
+    spec:
+      containers:
+      - name: web-nero
+        image: mathiasac32/web-nero:v3
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-nero-svc
+  namespace: "2023404051"
+spec:
+  type: NodePort
+  selector:
+    app: web-nero
+  ports:
+  - port: 80
+    targetPort: 80
